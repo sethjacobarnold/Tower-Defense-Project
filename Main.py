@@ -1,5 +1,6 @@
 import pygame
 import sys
+from pygame.math import Vector2
 
 pygame.init()
 
@@ -9,21 +10,42 @@ screenWidth = 1024
 screenHeight = 896
 screen = pygame.display.set_mode((screenWidth, screenHeight))
 pygame.display.set_caption("Siege Breaker")
-background = pygame.image.load("Background.png").convert_alpha()
+background = pygame.image.load("Background.png")
 
 # Enemies
 class enemy(pygame.sprite.Sprite):
-    def __init__(self, pos, image):
-        super().__init__()
+    def __init__(self, waypoints, image):
+        pygame.sprite.Sprite.__init__(self)
+        self.waypoints = waypoints
+        self.position = Vector2(waypoints[0])
+        self.targetWaypoint = 1
+        self.speed = 2
         self.image = image
         self.rect = self.image.get_rect()
-        self.rect.center = pos
+        self.rect.center = self.position
 
     def update(self):
         self.move()
 
     def move(self):
-        self.rect.x += 1
+        # Move the enemy towards the next waypoint
+        self.targetPosition = Vector2(self.waypoints[self.targetWaypoint])
+        self.movement = self.targetPosition - self.position
+
+        # Calculate the distance to the target waypoint
+        distance = self.movement.length()
+        
+        if distance >= self.speed:
+            # Move the enemy towards the target waypoint
+            self.position += self.movement.normalize() * self.speed
+        else:
+            if distance != 0:
+                # Move the enemy to the target waypoint and update the target waypoint index
+                self.position += self.movement.normalize() * distance
+            self.targetWaypoint += 1
+
+        # Update the enemy's position
+        self.rect.center = self.position
 
 # Enemy sprites
 zombieSprite = pygame.image.load("Zombie.png")
@@ -63,7 +85,7 @@ waypoints = [
     (1024, 480)
 ]
 
-zombie = enemy(waypoints[0], zombieSprite)
+zombie = enemy(waypoints, zombieSprite)
 enemyGroup.add(zombie)
 
 # Main game loop
