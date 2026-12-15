@@ -7,69 +7,76 @@ clock = pygame.time.Clock()
 
 screenWidth = 1024
 screenHeight = 896
-screen = pygame.display.set_mode((screenWidth,screenHeight))
+screen = pygame.display.set_mode((screenWidth, screenHeight))
 pygame.display.set_caption("Tower Defense")
-background = pygame.image.load("Background.png")
+background = pygame.image.load("Background.png").convert_alpha()
 
-# Player settings
-health = 100
-money = 350
-wave = 1
+# Enemies
+class enemy(pygame.sprite.Sprite):
+    def __init__(self, pos, image):
+        super().__init__()
+        self.image = image
+        self.rect = self.image.get_rect()
+        self.rect.center = pos
 
-# Zombie settings
-zombieWidth = 32
-zombieHeight = 32
-zombieSpeed = 16
-zombieHealth = 4
-zombies = []
+    def update(self):
+        self.move()
 
-# Goblin settings
-goblinWidth = 16
-goblinHeight = 16
-goblinSpeed = 32
-goblinHealth = 3
-goblins = []
+    def move(self):
+        self.rect.x += 1
 
-# Brute settings
-bruteWidth = 48
-bruteHeight = 48
-bruteSpeed = 8
-bruteHealth = 10
-brutes = []
+# Enemy sprites
+zombieSprite = pygame.image.load("Zombie.png")
 
-# Soldier settings
-soldierWidth = 45
-soldierHeight = 45
-soldierPrice = 200
-soldierDamage = 5
-soldierFirerate = 0.8
-soldierRange = 160
+# Create groups
+enemyGroup = pygame.sprite.Group()
 
-# Shotgunner settings
-shotgunnerWidth = 45
-shotgunnerHeight = 45
-shotgunnerPrice = 250
-shotgunnerDamage = 20
-shotgunnerFirerate = 0.5
-shotgunnerRange = 128
+# Create waypoints
+waypoints = [
+    (96, 352),
+    (96, 800),
+    (224, 800),
+    (224, 224),
+    (160, 224),
+    (160, 96),
+    (608, 96),
+    (608, 288),
+    (480, 288),
+    (480, 480),
+    (416, 480),
+    (416, 608),
+    (352, 608),
+    (352, 736),
+    (480, 736),
+    (480, 800),
+    (608, 800),
+    (608, 480),
+    (674, 480)
+]
 
-# Wave settings
-wave = 1
+zombie = enemy((32, 352), zombieSprite)
+enemyGroup.add(zombie)
 
 # Main game loop
 run = True
 while run:
     
     clock.tick(60)
-    screen.fill((0,0,0))
-    screen.blit(background,(0,0))
+    screen.fill((0, 0, 0))
+    screen.blit(background, (0, 0))
+
+    # Move enemies
+    enemyGroup.update()
+
+    # Draw groups
+    enemyGroup.draw(screen)
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             run = False
 
     # Update the display
-    pygame.display.update()
+    pygame.display.flip()
 
 pygame.quit()
 sys.exit()
