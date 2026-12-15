@@ -10,7 +10,7 @@ screenWidth = 1024
 screenHeight = 896
 screen = pygame.display.set_mode((screenWidth, screenHeight))
 pygame.display.set_caption("Siege Breaker")
-background = pygame.image.load("Background.png")
+background = pygame.image.load("Background.png").convert_alpha()
 
 # Enemies
 class enemy(pygame.sprite.Sprite):
@@ -28,14 +28,13 @@ class enemy(pygame.sprite.Sprite):
         self.move()
 
     def move(self):
-        # Check if there are any more waypoints to follow
-        if self.targetWaypoint >= len(self.waypoints):
-            return  
-        
         # Move the enemy towards the next waypoint
-        self.targetPosition = Vector2(self.waypoints[self.targetWaypoint])
-        self.movement = self.targetPosition - self.position
-
+        if self.targetWaypoint < len(self.waypoints):
+            self.targetPosition = Vector2(self.waypoints[self.targetWaypoint])
+            self.movement = self.targetPosition - self.position
+        else:
+            self.kill()  
+        
         # Calculate the distance to the target waypoint
         distance = self.movement.length()
         
@@ -52,7 +51,7 @@ class enemy(pygame.sprite.Sprite):
         self.rect.center = self.position
 
 # Enemy sprites
-zombieSprite = pygame.image.load("Zombie.png")
+zombieSprite = pygame.image.load("Zombie.png").convert_alpha()
 
 # Create groups
 enemyGroup = pygame.sprite.Group()
@@ -91,6 +90,8 @@ waypoints = [
 
 zombie = enemy(waypoints, zombieSprite)
 enemyGroup.add(zombie)
+
+class tower(
 
 # Main game loop
 run = True
