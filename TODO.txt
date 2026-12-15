@@ -1,4 +1,4 @@
-# TODO: Create waypoints for enemies to follow
+# DONE: Create waypoints for enemies to follow
 # TODO: Have enemy follow waypoints
 # TODO: Create different types of enemies with different sprites and stats
 # TODO: Create towers that can shoot at enemies

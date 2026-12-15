@@ -33,6 +33,7 @@ enemyGroup = pygame.sprite.Group()
 
 # Create waypoints
 waypoints = [
+    (32, 352),
     (96, 352),
     (96, 800),
     (224, 800),
@@ -51,10 +52,18 @@ waypoints = [
     (480, 800),
     (608, 800),
     (608, 480),
-    (674, 480)
+    (674, 480),
+    (674, 352),
+    (738, 352),
+    (738, 96),
+    (928, 96),
+    (928, 288),
+    (864, 288),
+    (864, 480),
+    (1024, 480)
 ]
 
-zombie = enemy((32, 352), zombieSprite)
+zombie = enemy(waypoints[0], zombieSprite)
 enemyGroup.add(zombie)
 
 # Main game loop
