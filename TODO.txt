@@ -1,5 +1,6 @@
 # DONE: Create waypoints for enemies to follow
 # DONE: Have enemy follow waypoints
+# DONE: Handle error with enemy reaching last waypoint
 # TODO: Create different types of enemies with different sprites and stats
 # TODO: Create towers that can shoot at enemies
 # TODO: Create different types of towers with different sprites and stats

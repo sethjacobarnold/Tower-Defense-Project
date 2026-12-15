@@ -28,6 +28,10 @@ class enemy(pygame.sprite.Sprite):
         self.move()
 
     def move(self):
+        # Check if there are any more waypoints to follow
+        if self.targetWaypoint >= len(self.waypoints):
+            return  
+        
         # Move the enemy towards the next waypoint
         self.targetPosition = Vector2(self.waypoints[self.targetWaypoint])
         self.movement = self.targetPosition - self.position
