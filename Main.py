@@ -8,7 +8,7 @@ clock = pygame.time.Clock()
 screenWidth = 1024
 screenHeight = 896
 screen = pygame.display.set_mode((screenWidth, screenHeight))
-pygame.display.set_caption("Tower Defense")
+pygame.display.set_caption("Siege Breaker")
 background = pygame.image.load("Background.png").convert_alpha()
 
 # Enemies
