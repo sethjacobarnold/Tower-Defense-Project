@@ -13,7 +13,7 @@ pygame.display.set_caption("Siege Breaker")
 background = pygame.image.load("Background.png").convert_alpha()
 
 # Enemies
-class enemy(pygame.sprite.Sprite):
+class Enemy(pygame.sprite.Sprite):
     def __init__(self, waypoints, image):
         pygame.sprite.Sprite.__init__(self)
         self.waypoints = waypoints
@@ -34,10 +34,10 @@ class enemy(pygame.sprite.Sprite):
             self.movement = self.targetPosition - self.position
         else:
             self.kill()  
-        
+       
         # Calculate the distance to the target waypoint
         distance = self.movement.length()
-        
+       
         if distance >= self.speed:
             # Move the enemy towards the target waypoint
             self.position += self.movement.normalize() * self.speed
@@ -53,8 +53,30 @@ class enemy(pygame.sprite.Sprite):
 # Enemy sprites
 zombieSprite = pygame.image.load("Zombie.png").convert_alpha()
 
+class Tower(pygame.sprite.Sprite):
+    def __init__(self, image, tileX, tileY):
+        pygame.sprite.Sprite.__init__(self)
+        self.tileX = tileX
+        self.tileY = tileY
+        self.x = self.tileX * 64
+        self.y = self.tileY * 64
+        self.image = image
+        self.rect = self.image.get_rect()
+        self.rect.center = (self.x + 32, self.y + 32)
+
+# Tower sprites
+soldierSprite = pygame.image.load("Soldier.png").convert_alpha()
+
+# Create tower
+def createTower(mousePosition):
+    tileX = mousePosition[0] // 64
+    tileY = mousePosition[1] // 64
+    soldier = Tower(soldierSprite, tileX, tileY)
+    towerGroup.add(soldier)
+
 # Create groups
 enemyGroup = pygame.sprite.Group()
+towerGroup = pygame.sprite.Group()
 
 # Create waypoints
 waypoints = [
@@ -88,15 +110,13 @@ waypoints = [
     (1024, 480)
 ]
 
-zombie = enemy(waypoints, zombieSprite)
+zombie = Enemy(waypoints, zombieSprite)
 enemyGroup.add(zombie)
-
-class tower(
 
 # Main game loop
 run = True
 while run:
-    
+   
     clock.tick(60)
     screen.fill((0, 0, 0))
     screen.blit(background, (0, 0))
@@ -106,11 +126,15 @@ while run:
 
     # Draw groups
     enemyGroup.draw(screen)
+    towerGroup.draw(screen)
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             run = False
-
+        if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            mousePosition = pygame.mouse.get_pos()
+            createTower(mousePosition)
+        
     # Update the display
     pygame.display.flip()
 
